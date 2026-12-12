@@ -1,0 +1,45 @@
+{
+  "name": "customer_data_cleansing",
+  "rules": [
+    {
+      "column": "first_name",
+      "operation": "trim_whitespace"
+    },
+    {
+      "column": "first_name",
+      "operation": "title_case"
+    },
+    {
+      "column": "last_name",
+      "operation": "trim_whitespace"
+    },
+    {
+      "column": "last_name",
+      "operation": "title_case"
+    },
+    {
+      "column": "address_line_1",
+      "operation": "trim_whitespace"
+    },
+    {
+      "column": "address_line_1",
+      "operation": "collapse_whitespace"
+    },
+    {
+      "column": "city",
+      "operation": "trim_whitespace"
+    },
+    {
+      "column": "county",
+      "operation": "trim_whitespace"
+    },
+    {
+      "column": "postcode",
+      "operation": "uppercase"
+    },
+    {
+      "column": "email",
+      "operation": "normalize_email_domain"
+    }
+  ]
+}
