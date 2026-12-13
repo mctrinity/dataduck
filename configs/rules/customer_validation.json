@@ -1,0 +1,113 @@
+{
+  "name": "customer_data_validation",
+  "rules": [
+    {
+      "column": "customer_id",
+      "rule": "required"
+    },
+    {
+      "column": "customer_id",
+      "rule": "unique"
+    },
+    {
+      "column": "customer_id",
+      "rule": "regex",
+      "parameters": {
+        "pattern": "DD[0-9]{6,}"
+      }
+    },
+    {
+      "column": "title",
+      "rule": "allowed_values",
+      "parameters": {
+        "values": ["Mr", "Mrs", "Ms", "Miss"]
+      }
+    },
+    {
+      "column": "first_name",
+      "rule": "required"
+    },
+    {
+      "column": "last_name",
+      "rule": "required"
+    },
+    {
+      "column": "date_of_birth",
+      "rule": "required"
+    },
+    {
+      "column": "date_of_birth",
+      "rule": "date_format",
+      "parameters": {
+        "format": "%Y-%m-%d"
+      }
+    },
+    {
+      "column": "gender",
+      "rule": "allowed_values",
+      "parameters": {
+        "values": ["Male", "Female"]
+      }
+    },
+    {
+      "column": "address_line_1",
+      "rule": "required"
+    },
+    {
+      "column": "city",
+      "rule": "required"
+    },
+    {
+      "column": "postcode",
+      "rule": "required"
+    },
+    {
+      "column": "postcode",
+      "rule": "regex",
+      "parameters": {
+        "pattern": "(?:GIR 0AA|[A-Z]{1,2}[0-9][A-Z0-9]? [0-9][A-Z]{2})"
+      }
+    },
+    {
+      "column": "country",
+      "rule": "required"
+    },
+    {
+      "column": "country",
+      "rule": "allowed_values",
+      "parameters": {
+        "values": ["United Kingdom"]
+      }
+    },
+    {
+      "column": "email",
+      "rule": "required"
+    },
+    {
+      "column": "email",
+      "rule": "email"
+    },
+    {
+      "column": "phone",
+      "rule": "required"
+    },
+    {
+      "column": "phone",
+      "rule": "regex",
+      "parameters": {
+        "pattern": "07700 900[0-9]{3}"
+      }
+    },
+    {
+      "column": "created_at",
+      "rule": "required"
+    },
+    {
+      "column": "created_at",
+      "rule": "date_format",
+      "parameters": {
+        "format": "%Y-%m-%dT%H:%M:%SZ"
+      }
+    }
+  ]
+}
