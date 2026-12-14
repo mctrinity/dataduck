@@ -66,3 +66,7 @@ Desktop.ini
 # Temporary files
 *.tmp
 *.bak
+
+# API uploaded datasets
+datasets/uploads/*
+!datasets/uploads/.gitkeep
