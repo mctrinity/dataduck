@@ -1,0 +1,47 @@
+{
+    "name": "customer_data_pipeline",
+    "input": {
+        "path": "datasets/raw/customers_dirty.csv",
+        "encoding": "utf-8-sig",
+        "delimiter": ","
+    },
+    "stages": [
+        {
+            "stage": "profiling",
+            "name": "initial_profiling",
+            "enabled": true,
+            "top_n": 10
+        },
+        {
+            "stage": "cleansing",
+            "name": "customer_cleansing",
+            "enabled": true,
+            "config": "configs/rules/customer_cleansing.json"
+        },
+        {
+            "stage": "deduplication",
+            "name": "customer_deduplication",
+            "enabled": true,
+            "config": "configs/rules/customer_deduplication.json"
+        },
+        {
+            "stage": "validation",
+            "name": "customer_validation",
+            "enabled": true,
+            "config": "configs/rules/customer_validation.json",
+            "on_violation": "continue"
+        },
+        {
+            "stage": "profiling",
+            "name": "final_profiling",
+            "enabled": true,
+            "top_n": 10
+        }
+    ],
+    "output": {
+        "directory": "datasets/processed",
+        "export_dataset": true,
+        "export_report": true,
+        "include_audit": false
+    }
+}
