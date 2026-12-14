@@ -1,0 +1,5 @@
+{
+    "name": "customer_data_deduplication",
+    "matching_columns": null,
+    "strategy": "keep_first"
+}
